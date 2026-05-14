@@ -14,6 +14,36 @@ Appointment.destroy_all
 Pet.destroy_all
 Vet.destroy_all
 Owner.destroy_all
+User.destroy_all
+
+puts "Creating users..."
+
+User.create!(
+  first_name: "Valentina",
+  last_name: "Gonzalez",
+  email: "vpmgonzalezz@gmail.com",
+  password: "password123",
+  password_confirmation: "password123",
+  role: :admin
+)
+
+User.create!(
+  first_name: "Matias",
+  last_name: "Ramirez",
+  email: "mramirez@gmail.com",
+  password: "password123",
+  password_confirmation: "password123",
+  role: :vet
+)
+
+User.create!(
+  first_name: "Myriam",
+  last_name: "Torres",
+  email: "mtorres@gmail.com",
+  password: "password123",
+  password_confirmation: "password123",
+  role: :owner
+)
 
 puts "Creating owners..."
 

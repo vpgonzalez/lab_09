@@ -2,25 +2,76 @@
   <div class="container">
     <%= link_to "VetClinic", root_path, class: "navbar-brand" %>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          <%= link_to "Owners", owners_path, class: "nav-link" %>
-        </li>
-        <li class="nav-item">
-          <%= link_to "Pets", pets_path, class: "nav-link" %>
-        </li>
-        <li class="nav-item">
-          <%= link_to "Vets", vets_path, class: "nav-link" %>
-        </li>
-        <li class="nav-item">
-          <%= link_to "Appointments", appointments_path, class: "nav-link" %>
-        </li>
-      </ul>
+
+      <% if user_signed_in? %>
+
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <%= link_to "Owners", owners_path, class: "nav-link" %>
+          </li>
+
+          <li class="nav-item">
+            <%= link_to "Pets", pets_path, class: "nav-link" %>
+          </li>
+
+          <li class="nav-item">
+            <%= link_to "Vets", vets_path, class: "nav-link" %>
+          </li>
+
+          <li class="nav-item">
+            <%= link_to "Appointments", appointments_path, class: "nav-link" %>
+          </li>
+        </ul>
+
+        <ul class="navbar-nav align-items-center">
+
+          <li class="nav-item me-3">
+            <span class="text-white">
+              <%= current_user.full_name %>
+            </span>
+          </li>
+
+          <li class="nav-item me-2">
+            <%= link_to "Edit account",
+                  edit_user_registration_path,
+                  class: "btn btn-outline-light btn-sm" %>
+          </li>
+
+          <li class="nav-item">
+            <%= button_to "Sign out",
+                  destroy_user_session_path,
+                  method: :delete,
+                  class: "btn btn-danger btn-sm",
+                  form: { class: "d-inline" } %>
+          </li>
+
+        </ul>
+
+      <% else %>
+
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <%= link_to "Sign in",
+                  new_user_session_path,
+                  class: "nav-link" %>
+          </li>
+
+          <li class="nav-item">
+            <%= link_to "Sign up",
+                  new_user_registration_path,
+                  class: "nav-link" %>
+          </li>
+        </ul>
+
+      <% end %>
+
     </div>
   </div>
 </nav>
