@@ -1,6 +1,9 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
   <h1>Appointments</h1>
-  <%= link_to "New Appointment", new_appointment_path, class: "btn btn-primary" %>
+
+  <% if policy(Appointment).new? %>
+    <%= link_to "New Appointment", new_appointment_path, class: "btn btn-primary" %>
+  <% end %>
 </div>
 
 <table class="table table-striped table-hover shadow-sm rounded">
@@ -28,7 +31,7 @@
           <% case appointment.status %>
           <% when "scheduled" %>
             <span class="badge bg-primary">Scheduled</span>
-          <% when "in_progess" %>
+          <% when "in_progress" %>
             <span class="badge bg-warning text-dark">In Progress</span>
           <% when "completed" %>
             <span class="badge bg-success">Completed</span>
@@ -37,10 +40,17 @@
           <% end %>
         </td>
         <td>
-          <%= link_to "Edit", edit_appointment_path(appointment), class: "btn btn-sm btn-warning me-1" %>
-          <%= button_to "Delete", appointment_path(appointment), method: :delete,
-                class: "btn btn-sm btn-danger",
-                data: { turbo_confirm: "Are you sure?" } %>
+          <div class="d-flex gap-1">
+            <% if policy(appointment).edit? %>
+              <%= link_to "Edit", edit_appointment_path(appointment), class: "btn btn-sm btn-warning" %>
+            <% end %>
+
+            <% if policy(appointment).destroy? %>
+              <%= button_to "Delete", appointment_path(appointment), method: :delete,
+                    class: "btn btn-sm btn-danger",
+                    data: { turbo_confirm: "Are you sure?" } %>
+            <% end %>
+          </div>
         </td>
       </tr>
     <% end %>

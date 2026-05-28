@@ -20,10 +20,16 @@
     </ul>
 
     <div class="d-flex gap-2 mt-3">
-      <%= link_to "Edit", edit_owner_path(@owner), class: "btn btn-warning" %>
-      <%= button_to "Delete", owner_path(@owner), method: :delete,
-            class: "btn btn-danger",
-            data: { turbo_confirm: "Are you sure?" } %>
+      <% if policy(@owner).edit? %>
+        <%= link_to "Edit", edit_owner_path(@owner), class: "btn btn-warning" %>
+      <% end %>
+
+      <% if policy(@owner).destroy? %>
+        <%= button_to "Delete", owner_path(@owner), method: :delete,
+              class: "btn btn-danger",
+              data: { turbo_confirm: "Are you sure?" } %>
+      <% end %>
+
       <%= link_to "Back", owners_path, class: "btn btn-secondary" %>
     </div>
   </div>

@@ -9,10 +9,16 @@
     <p><strong>Specialization:</strong> <%= @vet.specialization %></p>
 
     <div class="d-flex gap-2 mt-3">
-      <%= link_to "Edit", edit_vet_path(@vet), class: "btn btn-warning" %>
-      <%= button_to "Delete", vet_path(@vet), method: :delete,
-            class: "btn btn-danger",
-            data: { turbo_confirm: "Are you sure?" } %>
+      <% if policy(@vet).edit? %>
+        <%= link_to "Edit", edit_vet_path(@vet), class: "btn btn-warning" %>
+      <% end %>
+
+      <% if policy(@vet).destroy? %>
+        <%= button_to "Delete", vet_path(@vet), method: :delete,
+              class: "btn btn-danger",
+              data: { turbo_confirm: "Are you sure?" } %>
+      <% end %>
+
       <%= link_to "Back", vets_path, class: "btn btn-secondary" %>
     </div>
   </div>

@@ -2,18 +2,22 @@ class OwnersController < ApplicationController
   before_action :set_owner, only: [:show, :edit, :update, :destroy]
 
   def index
-    @owners = Owner.includes(:pets)
+    @owners = policy_scope(Owner).includes(:pets)
   end
 
   def show
+    authorize @owner
   end
 
   def new
     @owner = Owner.new
+    authorize @owner
   end
 
   def create
     @owner = Owner.new(owner_params)
+    authorize @owner
+
     if @owner.save
       redirect_to @owner, notice: "Owner created successfully."
     else
@@ -22,9 +26,12 @@ class OwnersController < ApplicationController
   end
 
   def edit
+    authorize @owner
   end
 
   def update
+    authorize @owner
+
     if @owner.update(owner_params)
       redirect_to @owner, notice: "Owner updated successfully."
     else
@@ -33,7 +40,9 @@ class OwnersController < ApplicationController
   end
 
   def destroy
+    authorize @owner
     @owner.destroy
+
     redirect_to owners_path, notice: "Owner deleted successfully."
   end
 

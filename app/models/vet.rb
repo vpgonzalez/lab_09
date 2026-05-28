@@ -1,5 +1,7 @@
 class Vet < ApplicationRecord
-    has_many :appointments
+    has_many :appointments, dependent: :destroy
+
+    belongs_to :user, optional: true
 
     validates :first_name, presence: true
     validates :last_name, presence: true

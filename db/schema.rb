@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_14_141409) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_28_123838) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.text "body"
     t.datetime "created_at", null: false
@@ -67,6 +67,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_14_141409) do
     t.string "last_name"
     t.string "phone"
     t.datetime "updated_at", null: false
+    t.integer "user_id"
+    t.index ["user_id"], name: "index_owners_on_user_id"
   end
 
   create_table "pets", force: :cascade do |t|
@@ -113,8 +115,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_14_141409) do
     t.string "phone"
     t.string "specialization"
     t.datetime "updated_at", null: false
+    t.integer "user_id"
+    t.index ["user_id"], name: "index_vets_on_user_id"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "owners", "users"
+  add_foreign_key "vets", "users"
 end

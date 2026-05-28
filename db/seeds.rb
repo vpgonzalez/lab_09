@@ -18,7 +18,7 @@ User.destroy_all
 
 puts "Creating users..."
 
-User.create!(
+admin_user = User.create!(
   first_name: "Valentina",
   last_name: "Gonzalez",
   email: "vpmgonzalezz@gmail.com",
@@ -27,7 +27,7 @@ User.create!(
   role: :admin
 )
 
-User.create!(
+vet_user = User.create!(
   first_name: "Matias",
   last_name: "Ramirez",
   email: "mramirez@gmail.com",
@@ -36,7 +36,7 @@ User.create!(
   role: :vet
 )
 
-User.create!(
+owner_user = User.create!(
   first_name: "Myriam",
   last_name: "Torres",
   email: "mtorres@gmail.com",
@@ -64,6 +64,7 @@ owner_2 = Owner.create(
 )
 
 owner_3 = Owner.create(
+    user: owner_user,
     first_name: "Myriam",
     last_name: "Torres",
     email: "myriamtoress@gmail.com",
@@ -160,6 +161,7 @@ pet_6.photo.attach(
 puts "Creating vets..."
 
 vet_1 = Vet.create(
+    user: vet_user,
     first_name: "Monserrat",
     last_name: "Bravo",
     email: "monserratbravo@gmail.com",

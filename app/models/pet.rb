@@ -2,7 +2,7 @@ class Pet < ApplicationRecord
   SPECIES = %w[dog cat rabbit ferret bird reptile other].freeze
 
   belongs_to :owner
-  has_many :appointments
+  has_many :appointments, dependent: :destroy
   has_one_attached :photo
 
   validates :name, presence: true
@@ -12,6 +12,7 @@ class Pet < ApplicationRecord
   validates :owner, presence: true
   validate :date_of_birth_cannot_be_in_the_future
   validate :acceptable_photo
+  validates :breed, presence: true
 
   private
 

@@ -1,6 +1,5 @@
 class User < ApplicationRecord
   devise :database_authenticatable,
-         :registerable,
          :recoverable,
          :rememberable,
          :validatable
@@ -11,7 +10,12 @@ class User < ApplicationRecord
     admin: 2
   }
 
+  has_one :owner, dependent: :destroy
+  has_one :vet, dependent: :destroy
+
   def full_name
     "#{first_name} #{last_name}"
   end
 end
+
+

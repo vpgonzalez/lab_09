@@ -1,7 +1,9 @@
 class Owner < ApplicationRecord
-    has_many :pets
+    has_many :pets, dependent: :destroy
 
     before_validation :normalize_email
+
+    belongs_to :user, optional: true
 
     validates :first_name, presence: true
     validates :last_name, presence: true

@@ -9,13 +9,19 @@
     </button>
 
     <div class="collapse navbar-collapse" id="navbarNav">
-
       <% if user_signed_in? %>
-
         <ul class="navbar-nav me-auto">
-          <li class="nav-item">
-            <%= link_to "Owners", owners_path, class: "nav-link" %>
-          </li>
+          <% if current_user.admin? || current_user.vet? %>
+            <li class="nav-item">
+              <%= link_to "Owners", owners_path, class: "nav-link" %>
+            </li>
+          <% end %>
+
+          <% if current_user.owner? && current_user.owner.present? %>
+            <li class="nav-item">
+              <%= link_to "My account", owner_path(current_user.owner), class: "nav-link" %>
+            </li>
+          <% end %>
 
           <li class="nav-item">
             <%= link_to "Pets", pets_path, class: "nav-link" %>
@@ -31,17 +37,10 @@
         </ul>
 
         <ul class="navbar-nav align-items-center">
-
           <li class="nav-item me-3">
             <span class="text-white">
-              <%= current_user.full_name %>
+              <%= current_user.full_name %> (<%= current_user.role.humanize %>)
             </span>
-          </li>
-
-          <li class="nav-item me-2">
-            <%= link_to "Edit account",
-                  edit_user_registration_path,
-                  class: "btn btn-outline-light btn-sm" %>
           </li>
 
           <li class="nav-item">
@@ -51,27 +50,16 @@
                   class: "btn btn-danger btn-sm",
                   form: { class: "d-inline" } %>
           </li>
-
         </ul>
-
       <% else %>
-
         <ul class="navbar-nav ms-auto">
           <li class="nav-item">
             <%= link_to "Sign in",
                   new_user_session_path,
                   class: "nav-link" %>
           </li>
-
-          <li class="nav-item">
-            <%= link_to "Sign up",
-                  new_user_registration_path,
-                  class: "nav-link" %>
-          </li>
         </ul>
-
       <% end %>
-
     </div>
   </div>
 </nav>
